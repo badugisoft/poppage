@@ -151,6 +151,19 @@ jobs:
             --title "PopPage ${TAG}" \
             --notes-file "dist/release_notes.md"
 
+      - name: Update Homebrew Tap
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          SHA256=$(shasum -a 256 "dist/PopPage-${VERSION}-macOS.zip" | awk '{print $1}')
+          gh api repos/badugisoft/homebrew-tap/dispatches \
+            -f event_type=update-tap \
+            -f "client_payload[kind]=cask" \
+            -f "client_payload[name]=poppage" \
+            -f "client_payload[version]=$VERSION" \
+            -f "client_payload[sha256]=$SHA256"
+
       - name: Clean up keychain
         if: always()
         run: |
