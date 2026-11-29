@@ -25,6 +25,29 @@ Diese App wurde **zu 100 % mit Antigravity entwickelt**.
 
 ## Download & Installation
 
+### Homebrew
+
+Mit einem einzigen Befehl über den Tap-Pfad installieren:
+
+```bash
+brew install --cask badugisoft/tap/poppage
+```
+
+Oder zuerst den Tap registrieren und anschließend installieren:
+
+```bash
+brew tap badugisoft/tap
+brew install --cask poppage
+```
+
+Später aktualisieren:
+
+```bash
+brew upgrade --cask poppage
+```
+
+### Direkter Download
+
 1. Lade die neueste signierte und notarisierte `.dmg`- oder `.zip`-Datei (Apple Silicon) von [GitHub Releases](https://github.com/badugisoft/poppage/releases/latest) herunter.
 2. Öffne die `.dmg` (oder entpacke die `.zip`) und ziehe **PopPage.app** in `/Applications`.
 3. Starte **PopPage** über Programme oder Spotlight.

@@ -16,6 +16,7 @@
         <span>PopPage</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#install" data-i18n="nav.install">Install</a>
         <a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a>
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#shortcuts" data-i18n="nav.shortcuts">Shortcuts</a>
@@ -52,7 +53,34 @@
             View on GitHub
           </a>
         </div>
-        <p class="hero-note" data-i18n="hero.note">Signed &amp; notarized .dmg / .zip · Built 100% with Antigravity</p>
+        <p class="hero-note" data-i18n="hero.note">Signed &amp; notarized .dmg / .zip · Homebrew Cask · Built 100% with Antigravity</p>
+      </div>
+    </section>
+
+    <section id="install" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="install.title">Install via Homebrew</h2>
+        <p class="section-sub" data-i18n="install.subtitle">Install PopPage directly from the terminal, or download the .dmg / .zip from GitHub Releases.</p>
+        <div class="install-grid">
+          <article class="install-card">
+            <h3 data-i18n="install.direct.title">One-Command Install</h3>
+            <p data-i18n="install.direct.desc">Install directly using the tap path:</p>
+            <div class="code-wrap">
+              <pre class="code-block"><code>brew install --cask badugisoft/tap/poppage</code></pre>
+              <button type="button" class="copy-btn" data-copy="brew install --cask badugisoft/tap/poppage" data-i18n="install.copy">Copy</button>
+            </div>
+          </article>
+          <article class="install-card">
+            <h3 data-i18n="install.tap.title">Tap &amp; Install</h3>
+            <p data-i18n="install.tap.desc">Register the tap first, then install:</p>
+            <div class="code-wrap">
+              <pre class="code-block"><code>brew tap badugisoft/tap
+brew install --cask poppage</code></pre>
+              <button type="button" class="copy-btn" data-copy="brew tap badugisoft/tap&#10;brew install --cask poppage" data-i18n="install.copy">Copy</button>
+            </div>
+          </article>
+        </div>
+        <p class="install-note" data-i18n="install.note">Apple Silicon (macOS 14+). For Intel Macs, please build from source.</p>
       </div>
     </section>
 

@@ -25,6 +25,29 @@
 
 ## 下载与安装
 
+### Homebrew
+
+使用 Tap 路径一条命令直接安装：
+
+```bash
+brew install --cask badugisoft/tap/poppage
+```
+
+或先注册 Tap 后再安装：
+
+```bash
+brew tap badugisoft/tap
+brew install --cask poppage
+```
+
+后续升级：
+
+```bash
+brew upgrade --cask poppage
+```
+
+### 直接下载
+
 1. 从 [GitHub Releases](https://github.com/badugisoft/poppage/releases/latest) 下载经过签名和公证的最新 `.dmg` 或 `.zip` 安装包（Apple Silicon）。
 2. 打开 `.dmg`（或解压 `.zip`），将 **PopPage.app** 拖入 `/Applications` 文件夹。
 3. 从应用程序或聚焦搜索启动 **PopPage**。

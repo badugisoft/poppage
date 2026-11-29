@@ -1,5 +1,6 @@
 const translations = {
   en: {
+    "nav.install": "Install",
     "nav.screenshots": "Screenshots",
     "nav.features": "Features",
     "nav.shortcuts": "Shortcuts",
@@ -9,7 +10,16 @@ const translations = {
     "hero.subtitle": "A lightweight native menu bar browser focused on essentials—custom icons, navigation policies, custom HTTP headers, adaptive toolbar, and zero bloat.",
     "hero.download": "Download for macOS",
     "hero.github": "View on GitHub",
-    "hero.note": "Signed & notarized .dmg / .zip · Built 100% with Antigravity",
+    "hero.note": "Signed & notarized .dmg / .zip · Homebrew Cask · Built 100% with Antigravity",
+    "install.title": "Install via Homebrew",
+    "install.subtitle": "Install PopPage directly from the terminal, or download the .dmg / .zip from GitHub Releases.",
+    "install.direct.title": "One-Command Install",
+    "install.direct.desc": "Install directly using the tap path:",
+    "install.tap.title": "Tap & Install",
+    "install.tap.desc": "Register the tap first, then install:",
+    "install.copy": "Copy",
+    "install.copied": "Copied",
+    "install.note": "Apple Silicon (macOS 14+). For Intel Macs, please build from source.",
     "screenshots.title": "Screenshots",
     "screenshots.subtitle": "Clean native macOS interface for both your menu bar popovers and page management.",
     "screenshots.popover": "Popover Window",
@@ -40,6 +50,7 @@ const translations = {
     "footer.built": "Built 100% with Antigravity"
   },
   ko: {
+    "nav.install": "설치",
     "nav.screenshots": "스크린샷",
     "nav.features": "주요 기능",
     "nav.shortcuts": "단축키",
@@ -49,7 +60,16 @@ const translations = {
     "hero.subtitle": "불필요한 기능 없이 아이콘 커스터마이징, 이동 정책, 커스텀 HTTP 헤더, 배경색 동기화 등 핵심 기능만 담은 가벼운 네이티브 메뉴바 브라우저입니다.",
     "hero.download": "macOS용 다운로드",
     "hero.github": "GitHub에서 보기",
-    "hero.note": "서명 및 공증 완료된 .dmg / .zip · 100% Antigravity로 제작",
+    "hero.note": "서명 및 공증 완료된 .dmg / .zip · Homebrew Cask · 100% Antigravity로 제작",
+    "install.title": "Homebrew로 설치",
+    "install.subtitle": "터미널에서 바로 설치하거나 GitHub Releases에서 .dmg / .zip을 내려받을 수 있습니다.",
+    "install.direct.title": "한 번에 설치",
+    "install.direct.desc": "탭 경로를 지정해 한 번에 설치합니다:",
+    "install.tap.title": "탭 등록 후 설치",
+    "install.tap.desc": "탭을 먼저 등록한 뒤 설치합니다:",
+    "install.copy": "복사",
+    "install.copied": "복사됨",
+    "install.note": "Apple Silicon (macOS 14+) 지원. Intel Mac은 소스에서 빌드해 주세요.",
     "screenshots.title": "스크린샷",
     "screenshots.subtitle": "메뉴바 팝오버와 페이지 관리 창 모두 깔끔한 네이티브 macOS UI를 제공합니다.",
     "screenshots.popover": "팝오버 창",
@@ -80,6 +100,7 @@ const translations = {
     "footer.built": "100% Antigravity로 제작"
   },
   "zh-Hans": {
+    "nav.install": "安装",
     "nav.screenshots": "界面截图",
     "nav.features": "主要功能",
     "nav.shortcuts": "快捷键",
@@ -89,7 +110,16 @@ const translations = {
     "hero.subtitle": "一款轻量级原生菜单栏浏览器，专注于核心功能：自定义图标、跳转策略、自定义 HTTP 请求头、自适应工具栏，拒绝冗余。",
     "hero.download": "下载 macOS 版",
     "hero.github": "在 GitHub 查看",
-    "hero.note": "已签名并公证的 .dmg / .zip · 100% 使用 Antigravity 构建",
+    "hero.note": "已签名并公证的 .dmg / .zip · Homebrew Cask · 100% 使用 Antigravity 构建",
+    "install.title": "通过 Homebrew 安装",
+    "install.subtitle": "可直接在终端中安装，或从 GitHub Releases 下载 .dmg / .zip 安装包。",
+    "install.direct.title": "一条命令安装",
+    "install.direct.desc": "使用 Tap 路径直接安装：",
+    "install.tap.title": "先注册 Tap 再安装",
+    "install.tap.desc": "先添加 Tap，再进行安装：",
+    "install.copy": "复制",
+    "install.copied": "已复制",
+    "install.note": "支持 Apple Silicon (macOS 14+)。Intel Mac 请从源码构建。",
     "screenshots.title": "界面截图",
     "screenshots.subtitle": "菜单栏弹出窗口与管理窗口均采用原生 macOS 界面。",
     "screenshots.popover": "弹出窗口",
@@ -120,6 +150,7 @@ const translations = {
     "footer.built": "100% 使用 Antigravity 构建"
   },
   ja: {
+    "nav.install": "インストール",
     "nav.screenshots": "スクリーンショット",
     "nav.features": "主な機能",
     "nav.shortcuts": "ショートカット",
@@ -129,7 +160,16 @@ const translations = {
     "hero.subtitle": "カスタムアイコン、遷移ポリシー、カスタム HTTP ヘッダー、背景色連動ツールバーなど、本当に必要な機能だけを備えた軽量ネイティブブラウザです。",
     "hero.download": "macOS 版をダウンロード",
     "hero.github": "GitHub で見る",
-    "hero.note": "署名・公証済み .dmg / .zip · 100% Antigravity で開発",
+    "hero.note": "署名・公証済み .dmg / .zip · Homebrew Cask · 100% Antigravity で開発",
+    "install.title": "Homebrew でインストール",
+    "install.subtitle": "ターミナルから直接インストールするか、GitHub Releases から .dmg / .zip をダウンロードできます。",
+    "install.direct.title": "1 コマンドでインストール",
+    "install.direct.desc": "Tap パスを指定して直接インストール：",
+    "install.tap.title": "Tap を登録してインストール",
+    "install.tap.desc": "先に Tap を登録してからインストール：",
+    "install.copy": "コピー",
+    "install.copied": "コピー済み",
+    "install.note": "Apple Silicon (macOS 14+) 対応。Intel Mac はソースからビルドしてください。",
     "screenshots.title": "スクリーンショット",
     "screenshots.subtitle": "メニューバーのポップオーバーと管理ウインドウの両方をネイティブ UI で提供。",
     "screenshots.popover": "ポップオーバーウインドウ",
@@ -160,6 +200,7 @@ const translations = {
     "footer.built": "100% Antigravity で開発"
   },
   es: {
+    "nav.install": "Instalación",
     "nav.screenshots": "Capturas",
     "nav.features": "Características",
     "nav.shortcuts": "Atajos",
@@ -169,7 +210,16 @@ const translations = {
     "hero.subtitle": "Un navegador ligero y nativo centrado en lo esencial: iconos personalizados, políticas de navegación, cabeceras HTTP personalizadas y barra adaptativa.",
     "hero.download": "Descargar para macOS",
     "hero.github": "Ver en GitHub",
-    "hero.note": ".dmg / .zip firmado y notarizado · Creado al 100 % con Antigravity",
+    "hero.note": ".dmg / .zip firmado y notarizado · Homebrew Cask · Creado al 100 % con Antigravity",
+    "install.title": "Instalar con Homebrew",
+    "install.subtitle": "Instala PopPage directamente desde la terminal o descarga el .dmg / .zip desde GitHub Releases.",
+    "install.direct.title": "Instalación en un comando",
+    "install.direct.desc": "Instala directamente usando la ruta del tap:",
+    "install.tap.title": "Registrar tap e instalar",
+    "install.tap.desc": "Registra primero el tap y luego instala:",
+    "install.copy": "Copiar",
+    "install.copied": "Copiado",
+    "install.note": "Apple Silicon (macOS 14+). Para Mac con Intel, compila desde el código fuente.",
     "screenshots.title": "Capturas de pantalla",
     "screenshots.subtitle": "Interfaz nativa limpia para las ventanas emergentes y la gestión de páginas.",
     "screenshots.popover": "Ventana emergente",
@@ -200,6 +250,7 @@ const translations = {
     "footer.built": "Creado al 100 % con Antigravity"
   },
   de: {
+    "nav.install": "Installation",
     "nav.screenshots": "Screenshots",
     "nav.features": "Funktionen",
     "nav.shortcuts": "Kurzbefehle",
@@ -209,7 +260,16 @@ const translations = {
     "hero.subtitle": "Ein schlanker, nativer Menüleisten-Browser für das Wesentliche: eigene Symbole, Navigationsregeln, benutzerdefinierte HTTP-Header und adaptive Symbolleiste.",
     "hero.download": "Für macOS laden",
     "hero.github": "Auf GitHub ansehen",
-    "hero.note": "Signiert & notarisiert (.dmg / .zip) · Zu 100 % mit Antigravity entwickelt",
+    "hero.note": "Signiert & notarisiert (.dmg / .zip) · Homebrew Cask · Zu 100 % mit Antigravity entwickelt",
+    "install.title": "Mit Homebrew installieren",
+    "install.subtitle": "Installiere PopPage direkt über das Terminal oder lade die .dmg / .zip von GitHub Releases herunter.",
+    "install.direct.title": "Direkte Installation",
+    "install.direct.desc": "Direkt über den Tap-Pfad installieren:",
+    "install.tap.title": "Tap registrieren & installieren",
+    "install.tap.desc": "Zuerst den Tap registrieren, dann installieren:",
+    "install.copy": "Kopieren",
+    "install.copied": "Kopiert",
+    "install.note": "Apple Silicon (macOS 14+). Für Intel-Macs bitte aus dem Quellcode bauen.",
     "screenshots.title": "Screenshots",
     "screenshots.subtitle": "Klare native macOS-Oberfläche für Popovers und Seitenverwaltung.",
     "screenshots.popover": "Popover-Fenster",
@@ -240,6 +300,7 @@ const translations = {
     "footer.built": "Zu 100 % mit Antigravity entwickelt"
   },
   fr: {
+    "nav.install": "Installation",
     "nav.screenshots": "Captures",
     "nav.features": "Fonctionnalités",
     "nav.shortcuts": "Raccourcis",
@@ -249,7 +310,16 @@ const translations = {
     "hero.subtitle": "Un navigateur natif et léger dédié à l'essentiel : icônes personnalisées, règles de navigation, en-têtes HTTP personnalisés et barre adaptative.",
     "hero.download": "Télécharger pour macOS",
     "hero.github": "Voir sur GitHub",
-    "hero.note": ".dmg / .zip signé et notarié · Conçu à 100 % avec Antigravity",
+    "hero.note": ".dmg / .zip signé et notarié · Homebrew Cask · Conçu à 100 % avec Antigravity",
+    "install.title": "Installer via Homebrew",
+    "install.subtitle": "Installez PopPage directement depuis le terminal ou téléchargez le .dmg / .zip depuis GitHub Releases.",
+    "install.direct.title": "Installation en une commande",
+    "install.direct.desc": "Installez directement via le chemin du tap :",
+    "install.tap.title": "Enregistrer le tap et installer",
+    "install.tap.desc": "Enregistrez d'abord le tap, puis installez :",
+    "install.copy": "Copier",
+    "install.copied": "Copié",
+    "install.note": "Apple Silicon (macOS 14+). Pour les Mac Intel, compilez depuis les sources.",
     "screenshots.title": "Captures d'écran",
     "screenshots.subtitle": "Interface native macOS épurée pour les popovers et la gestion des pages.",
     "screenshots.popover": "Fenêtre Popover",
@@ -280,6 +350,7 @@ const translations = {
     "footer.built": "Conçu à 100 % avec Antigravity"
   },
   tlh: {
+    "nav.install": "lan",
     "nav.screenshots": "nagh beQ",
     "nav.features": "laHmey",
     "nav.shortcuts": "leQ tIn",
@@ -289,7 +360,16 @@ const translations = {
     "hero.subtitle": "tIS jan 'oH PopPage'e': HIDjolev Degh, vIH SeH, HTTP Headers, SeHlaw nguv choH je.",
     "hero.download": "macOSvaD qem",
     "hero.github": "GitHubDaq legh",
-    "hero.note": ".dmg / .zip · 100% Antigravity lo'ta'bogh chenmoHlu'",
+    "hero.note": ".dmg / .zip · Homebrew Cask · 100% Antigravity lo'ta'bogh chenmoHlu'",
+    "install.title": "Homebrew lo'taHvIS lan",
+    "install.subtitle": "terminalDaq lan pagh GitHub Releasesvo' .dmg / .zip qem.",
+    "install.direct.title": "wa' ra'ghom lan",
+    "install.direct.desc": "tap mIw lo'taHvIS lan:",
+    "install.tap.title": "tap qon 'ej lan",
+    "install.tap.desc": "tap qon 'ej ghIq lan:",
+    "install.copy": "lIng",
+    "install.copied": "lIngta'",
+    "install.note": "Apple Silicon (macOS 14+). Intel MacvaD, chenmoH.",
     "screenshots.title": "nagh beQ",
     "screenshots.subtitle": "Popover Qorwagh 'ej SeH Qorwagh je.",
     "screenshots.popover": "Popover Qorwagh",
@@ -358,6 +438,25 @@ document.addEventListener("DOMContentLoaded", () => {
   if (select) {
     select.addEventListener("change", (e) => {
       applyLanguage(e.target.value);
+    });
+  }
+
+  for (const btn of document.querySelectorAll(".copy-btn")) {
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-copy");
+      if (!text || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const lang = document.documentElement.lang || "en";
+        const dict = translations[lang] || translations.en;
+        btn.textContent = dict["install.copied"] || "Copied";
+        setTimeout(() => {
+          const currentDict = translations[document.documentElement.lang] || translations.en;
+          btn.textContent = currentDict["install.copy"] || "Copy";
+        }, 1500);
+      } catch {
+        // Ignore clipboard errors in restricted contexts.
+      }
     });
   }
 });

@@ -25,6 +25,29 @@ janvam **100% Antigravity lo'ta'bogh chenmoHlu'**.
 
 ## qem & lan
 
+### Homebrew
+
+wa' ra'ghom lo'taHvIS lan:
+
+```bash
+brew install --cask badugisoft/tap/poppage
+```
+
+pagh tap qon 'ej lan:
+
+```bash
+brew tap badugisoft/tap
+brew install --cask poppage
+```
+
+choH chu':
+
+```bash
+brew upgrade --cask poppage
+```
+
+### teywI' qem
+
 1. [GitHub Releases](https://github.com/badugisoft/poppage/releases/latest)vo' `.dmg` pagh `.zip` teywI' (Apple Silicon) qem.
 2. `.dmg` poSmoH 'ej `/Applications`Daq **PopPage.app** lan.
 3. **PopPage** tagh.
