@@ -10,7 +10,6 @@ struct PageEditorView: View {
     @State private var isFetchingFavicon = false
     @State private var previewRefreshID = UUID()
     @State private var showDeleteConfirm = false
-    @State private var showShortcutsPopover = false
     @State private var dataSelection = WebsiteDataSelection()
     @State private var showClearDataConfirm = false
     @State private var isClearingData = false
@@ -110,126 +109,21 @@ struct PageEditorView: View {
                 }
             }
 
-            Section(L10n.tr("editor.section.popover", default: "Popover Window")) {
-                Toggle(L10n.tr("editor.closeOnFocusLoss", default: "Close automatically when focus is lost"), isOn: $page.closeOnFocusLoss)
-                Toggle(L10n.tr("editor.animated", default: "Open/Close Animation"), isOn: $page.animated)
-                Toggle(isOn: $page.enableKeyboardShortcuts) {
-                    HStack(spacing: 5) {
-                        Text(L10n.tr("settings.shortcuts.enable", default: "Enable Keyboard Shortcuts"))
-                        Button {
-                            showShortcutsPopover.toggle()
-                        } label: {
-                            Image(systemName: "info.circle")
-                                .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.borderless)
-                        .help(L10n.tr("settings.section.shortcuts", default: "Keyboard Shortcuts"))
-                        .popover(isPresented: $showShortcutsPopover, arrowEdge: .trailing) {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(L10n.tr("settings.section.shortcuts", default: "Keyboard Shortcuts"))
-                                    .font(.headline)
-                                Divider()
-                                shortcutRow(L10n.tr("settings.shortcuts.zoomIn", default: "Zoom In"), keys: "⌘ +")
-                                shortcutRow(L10n.tr("settings.shortcuts.zoomOut", default: "Zoom Out"), keys: "⌘ -")
-                                shortcutRow(L10n.tr("settings.shortcuts.zoomReset", default: "Reset Zoom"), keys: "⌘ 0")
-                                shortcutRow(L10n.tr("settings.shortcuts.back", default: "Back"), keys: "⌘ [")
-                                shortcutRow(L10n.tr("settings.shortcuts.forward", default: "Forward"), keys: "⌘ ]")
-                                shortcutRow(L10n.tr("settings.shortcuts.reload", default: "Reload"), keys: "⌘ R")
-                            }
-                            .padding(12)
-                            .frame(width: 220)
-                        }
-                    }
+            PagePopoverSection(
+                settings: $page.behaviorSettings,
+                savedWidth: page.savedWidth,
+                savedHeight: page.savedHeight,
+                onResetSavedSize: {
+                    page.savedWidth = nil
+                    page.savedHeight = nil
+                },
+                savedZoom: page.savedZoom,
+                onResetSavedZoom: {
+                    page.savedZoom = nil
                 }
+            )
 
-                HStack {
-                    Text(L10n.tr("editor.defaultWidth", default: "Default Width"))
-                    Spacer()
-                    TextField("", value: $page.width, format: .number)
-                        .frame(width: 72)
-                        .multilineTextAlignment(.trailing)
-                    Text(L10n.tr("editor.unit.pt", default: "pt"))
-                        .foregroundStyle(.secondary)
-                    Stepper("", value: $page.width, in: 250...1600, step: 20)
-                        .labelsHidden()
-                }
-
-                HStack {
-                    Text(L10n.tr("editor.defaultHeight", default: "Default Height"))
-                    Spacer()
-                    TextField("", value: $page.height, format: .number)
-                        .frame(width: 72)
-                        .multilineTextAlignment(.trailing)
-                    Text(L10n.tr("editor.unit.pt", default: "pt"))
-                        .foregroundStyle(.secondary)
-                    Stepper("", value: $page.height, in: 200...1200, step: 20)
-                        .labelsHidden()
-                }
-
-                Text(
-                    page.toolbarOverlay
-                        ? L10n.tr("editor.size.captionOverlay", default: "Total size including the toolbar.")
-                        : L10n.tr("editor.size.captionContent", default: "Webpage area size excluding the toolbar.")
-                )
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-                Toggle(L10n.tr("editor.resizable", default: "Allow Resizing"), isOn: $page.resizable)
-
-                Toggle(L10n.tr("editor.rememberSize", default: "Remember Modified Size"), isOn: $page.rememberSize)
-                    .disabled(!page.resizable)
-
-                if let savedW = page.savedWidth, let savedH = page.savedHeight {
-                    HStack {
-                        Text(L10n.format("editor.savedSize", default: "Saved Size: %d × %d", Int(round(savedW)), Int(round(savedH))))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Button(L10n.tr("editor.reset", default: "Reset")) {
-                            page.savedWidth = nil
-                            page.savedHeight = nil
-                        }
-                        .font(.caption)
-                    }
-                }
-
-                HStack {
-                    Text(L10n.tr("editor.defaultZoom", default: "Default Zoom"))
-                    Spacer()
-                    Text("\(Int(round(page.defaultZoom * 100)))%")
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                    Stepper("", value: $page.defaultZoom, in: 0.5...3.0, step: 0.1)
-                        .labelsHidden()
-                }
-
-                Toggle(L10n.tr("editor.rememberZoom", default: "Remember Modified Zoom"), isOn: $page.rememberZoom)
-
-                if let savedZoom = page.savedZoom {
-                    HStack {
-                        Text(L10n.format("editor.savedZoom", default: "Saved Zoom: %d%%", Int(round(savedZoom * 100))))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Button(L10n.tr("editor.reset", default: "Reset")) {
-                            page.savedZoom = nil
-                        }
-                        .font(.caption)
-                    }
-                }
-            }
-
-            Section(L10n.tr("editor.section.navigation", default: "Links & Navigation")) {
-                Toggle(L10n.tr("editor.allowNewWindows", default: "Open new window links in external browser"), isOn: $page.allowNewWindows)
-
-                Picker(L10n.tr("editor.navigationPolicy", default: "Page Navigation"), selection: $page.navigationPolicy) {
-                    ForEach(NavigationPolicy.allCases, id: \.self) { policy in
-                        Text(policy.displayName).tag(policy)
-                    }
-                }
-
-                Toggle(L10n.tr("editor.keepNavigatedPage", default: "Keep navigated page"), isOn: $page.keepNavigatedPage)
-            }
+            PageNavigationSection(settings: $page.behaviorSettings)
 
             Section(L10n.tr("editor.section.headers", default: "HTTP Headers")) {
                 ForEach($page.customHeaders) { $header in
@@ -272,22 +166,7 @@ struct PageEditorView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Section(L10n.tr("editor.section.toolbar", default: "Bottom Toolbar")) {
-                Toggle(L10n.tr("editor.toolbar.overlay", default: "Overlay on Webpage"), isOn: $page.toolbarOverlay)
-                if page.toolbarOverlay {
-                    HStack {
-                        Text(L10n.tr("editor.toolbar.opacity", default: "Background Opacity"))
-                        Slider(value: $page.toolbarOverlayOpacity, in: 0.0...1.0, step: 0.05)
-                        Text("\(Int(round(page.toolbarOverlayOpacity * 100)))%")
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
-                            .frame(width: 40, alignment: .trailing)
-                    }
-                }
-                Toggle(L10n.tr("editor.toolbar.backForward", default: "Back/Forward Buttons"), isOn: $page.showBackForwardButtons)
-                Toggle(L10n.tr("editor.toolbar.reload", default: "Reload Button"), isOn: $page.showReloadButton)
-                Toggle(L10n.tr("editor.toolbar.zoom", default: "Zoom Buttons"), isOn: $page.showZoomButtons)
-            }
+            PageToolbarSection(settings: $page.behaviorSettings)
 
             Section(L10n.tr("editor.section.websiteData", default: "Website Data")) {
                 WebsiteDataSelectionToggles(selection: $dataSelection)
@@ -344,11 +223,7 @@ struct PageEditorView: View {
             page.savedWidth = nil
             page.savedHeight = nil
         }
-        .onChange(of: page.defaultZoom) { _, newValue in
-            let rounded = (newValue * 10).rounded() / 10
-            if rounded != newValue {
-                page.defaultZoom = rounded
-            }
+        .onChange(of: page.defaultZoom) { _, _ in
             page.savedZoom = nil
         }
         .alert(L10n.tr("editor.deleteAlert.title", default: "Delete this page?"), isPresented: $showDeleteConfirm) {
@@ -367,21 +242,6 @@ struct PageEditorView: View {
         } message: {
             let target = page.normalizedURL?.host ?? page.name
             Text(L10n.format("editor.websiteData.alert.message", default: "Selected website data for '%@' will be deleted and the page will reload.", target))
-        }
-    }
-
-    @ViewBuilder
-    private func shortcutRow(_ title: String, keys: String) -> some View {
-        HStack {
-            Text(title)
-                .font(.callout)
-            Spacer()
-            Text(keys)
-                .font(.system(.caption, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 4))
         }
     }
 

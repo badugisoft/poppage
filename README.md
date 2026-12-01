@@ -56,7 +56,7 @@ brew upgrade --cask poppage
 
 ## Features
 
-- **Page Management**: Add, edit, delete, reorder, and enable/disable websites from the management window
+- **Page Management**: Add, edit, delete, reorder, and enable/disable websites from the management window, and configure default settings for newly created pages from the **Default Page Settings** sidebar tab
 - **Menu Bar Icon Customization**: Automatically fetch website favicons, use custom text, or choose a custom image (with template mode support)
 - **Popover Toggle & Focus Behavior**: Click a menu bar item to toggle its popover, and optionally close automatically when focus leaves the popover
 - **Open/Close Animation**: Per-page toggle for popover animation
@@ -71,7 +71,7 @@ brew upgrade --cask poppage
 - **Keyboard Shortcuts**: Toggleable per-page popover shortcuts with a compact shortcut reference popover next to the toggle
 - **Bottom Toolbar & Overlay**: Toggle visibility of Back/Forward, Reload, and Zoom buttons, or overlay the toolbar on top of the webpage with adjustable background opacity
 - **Adaptive Toolbar Background**: Automatically matches the bottom toolbar color to the webpage background
-- **App Settings**: Configure Launch at Login, in-app language (`System Default` / `English` / `한국어` / `简体中文` / `日本語` / `Español` / `Deutsch` / `Français` / `tlhIngan Hol`), and export/import settings (pages, custom icons, and language) as JSON from the Settings tab at the bottom left of the management window
+- **App Settings**: Configure Launch at Login, in-app language (`System Default` / `English` / `한국어` / `简体中文` / `日本語` / `Español` / `Deutsch` / `Français` / `tlhIngan Hol`), and export/import settings (pages, default page settings, custom icons, and language) as JSON from the Settings tab at the bottom left of the management window
 - **Localization**: Supports English (default), Korean, Simplified Chinese, Japanese, Spanish, German, French, and Klingon
 
 ## Keyboard Shortcuts

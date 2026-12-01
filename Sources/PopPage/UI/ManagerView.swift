@@ -1,14 +1,19 @@
 import SwiftUI
 
+private enum SidebarUtility {
+    case pageDefaults
+    case settings
+}
+
 struct ManagerView: View {
     @ObservedObject private var store = PageStore.shared
     @ObservedObject private var l10n = LocalizationManager.shared
     @State private var selectedPageID: UUID?
-    @State private var showSettings: Bool
+    @State private var selectedUtility: SidebarUtility?
 
     init(initialSelectedPageID: UUID? = nil, initialShowSettings: Bool = false) {
         _selectedPageID = State(initialValue: initialSelectedPageID)
-        _showSettings = State(initialValue: initialShowSettings)
+        _selectedUtility = State(initialValue: initialShowSettings ? .settings : nil)
     }
 
     var body: some View {
@@ -49,7 +54,7 @@ struct ManagerView: View {
                 HStack(spacing: 8) {
                     Button {
                         let newPage = store.addNewPage()
-                        showSettings = false
+                        selectedUtility = nil
                         selectedPageID = newPage.id
                     } label: {
                         Image(systemName: "plus")
@@ -77,31 +82,25 @@ struct ManagerView: View {
 
                 Divider()
 
-                Button {
-                    showSettings = true
-                    selectedPageID = nil
-                } label: {
-                    HStack {
-                        Label(L10n.tr("manager.settings", default: "Settings"), systemImage: "gearshape")
-                        Spacer()
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(
-                        showSettings
-                            ? Color.accentColor.opacity(0.18)
-                            : Color.clear,
-                        in: RoundedRectangle(cornerRadius: 6)
+                VStack(spacing: 2) {
+                    sidebarUtilityButton(
+                        .pageDefaults,
+                        title: L10n.tr("settings.section.pageDefaults", default: "Default Page Settings"),
+                        systemImage: "slider.horizontal.3"
                     )
-                    .contentShape(Rectangle())
+                    sidebarUtilityButton(
+                        .settings,
+                        title: L10n.tr("manager.settings", default: "Settings"),
+                        systemImage: "gearshape"
+                    )
                 }
-                .buttonStyle(.plain)
-                .padding(.horizontal, 6)
                 .padding(.vertical, 6)
             }
             .navigationSplitViewColumnWidth(min: 220, ideal: 250, max: 320)
         } detail: {
-            if showSettings {
+            if selectedUtility == .pageDefaults {
+                PageDefaultsView()
+            } else if selectedUtility == .settings {
                 AppSettingsView()
             } else if let selectedID = selectedPageID,
                let index = store.pages.firstIndex(where: { $0.id == selectedID }) {
@@ -122,14 +121,41 @@ struct ManagerView: View {
         }
         .onChange(of: selectedPageID) { _, newValue in
             if newValue != nil {
-                showSettings = false
+                selectedUtility = nil
             }
         }
         .onAppear {
-            if selectedPageID == nil && !showSettings {
+            if selectedPageID == nil && selectedUtility == nil {
                 selectedPageID = store.pages.first?.id
             }
         }
+    }
+
+    private func sidebarUtilityButton(
+        _ utility: SidebarUtility,
+        title: String,
+        systemImage: String
+    ) -> some View {
+        Button {
+            selectedUtility = utility
+            selectedPageID = nil
+        } label: {
+            HStack {
+                Label(title, systemImage: systemImage)
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                selectedUtility == utility
+                    ? Color.accentColor.opacity(0.18)
+                    : Color.clear,
+                in: RoundedRectangle(cornerRadius: 6)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 6)
     }
 
     private func deletePage(id: UUID) {

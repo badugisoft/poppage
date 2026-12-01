@@ -54,7 +54,7 @@ final class PageStore: ObservableObject {
 
     @discardableResult
     func addNewPage() -> PageItem {
-        let item = PageItem()
+        let item = PageItem(defaults: PageDefaultsStore.shared.defaults)
         pages.append(item)
         return item
     }

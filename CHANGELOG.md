@@ -8,8 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Per-page **Keep navigated page** option under Links & Navigation (`keepNavigatedPage`, enabled by default); when disabled, opening the popover reloads the original page URL if the current URL has changed
+- Per-page **Keep navigated page** option under Links & Navigation (`keepNavigatedPage`); when disabled, opening the popover reloads the original page URL if the current URL has changed
+- **Default Page Settings** view in the management sidebar (`PageDefaults` / `PageDefaultsStore`) for Popover Window, Links & Navigation, and Bottom Toolbar defaults applied to newly created pages (also included in JSON settings backup/restore)
 - Homebrew Cask installation instructions (`badugisoft/tap/poppage`) in READMEs and GitHub Pages
+
+### Changed
+- Updated default settings for new pages: size `360×480`, `rememberSize` / `rememberZoom` / `keepNavigatedPage` disabled, `toolbarOverlay` enabled with `50%` opacity
 
 ## [0.2.0] - 2026-11-28
 

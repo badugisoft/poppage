@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "시스템 설정 > 일반 > 로그인 항목에서 승인이 필요합니다.";
 "settings.launchAtLoginError" = "로그인 시 시작 설정을 변경할 수 없습니다: %@";
 "settings.language" = "언어";
+
+"settings.section.pageDefaults" = "페이지 기본 설정";
+"settings.pageDefaults.caption" = "새 페이지를 추가할 때 적용됩니다.";
+"settings.pageDefaults.reset" = "기본값으로 초기화";
 "settings.language.system" = "시스템 기본";
 "settings.section.shortcuts" = "키보드 단축키";
 "settings.shortcuts.enable" = "키보드 단축키 사용";

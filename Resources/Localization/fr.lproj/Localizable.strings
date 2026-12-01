@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "Une approbation est requise dans Réglages Système > Général > Ouverture.";
 "settings.launchAtLoginError" = "Impossible de mettre à jour le lancement automatique : %@";
 "settings.language" = "Langue";
+
+"settings.section.pageDefaults" = "Paramètres de page par défaut";
+"settings.pageDefaults.caption" = "Appliqué lors de la création de nouvelles pages.";
+"settings.pageDefaults.reset" = "Réinitialiser";
 "settings.language.system" = "Système par défaut";
 "settings.section.shortcuts" = "Raccourcis clavier";
 "settings.shortcuts.enable" = "Activer les raccourcis clavier";

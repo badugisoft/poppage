@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "システム設定 > 一般 > ログイン項目での承認が必要です。";
 "settings.launchAtLoginError" = "ログイン時の起動設定を更新できませんでした: %@";
 "settings.language" = "言語";
+
+"settings.section.pageDefaults" = "ページのデフォルト設定";
+"settings.pageDefaults.caption" = "新しいページを追加するときに適用されます。";
+"settings.pageDefaults.reset" = "デフォルトに戻す";
 "settings.language.system" = "システムデフォルト";
 "settings.section.shortcuts" = "キーボードショートカット";
 "settings.shortcuts.enable" = "キーボードショートカットを有効にする";

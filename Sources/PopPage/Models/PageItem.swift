@@ -103,21 +103,21 @@ struct PageItem: Codable, Identifiable, Hashable {
         imageIsTemplate: Bool = false,
         allowNewWindows: Bool = true,
         navigationPolicy: NavigationPolicy = .inPlace,
-        keepNavigatedPage: Bool = true,
+        keepNavigatedPage: Bool = false,
         customHeaders: [HTTPHeader] = [],
-        width: Double = 400,
-        height: Double = 600,
+        width: Double = 360,
+        height: Double = 480,
         resizable: Bool = true,
-        rememberSize: Bool = true,
+        rememberSize: Bool = false,
         savedWidth: Double? = nil,
         savedHeight: Double? = nil,
-        toolbarOverlay: Bool = false,
-        toolbarOverlayOpacity: Double = 0.85,
+        toolbarOverlay: Bool = true,
+        toolbarOverlayOpacity: Double = 0.5,
         showZoomButtons: Bool = true,
         showReloadButton: Bool = true,
         showBackForwardButtons: Bool = true,
         defaultZoom: Double = 1.0,
-        rememberZoom: Bool = true,
+        rememberZoom: Bool = false,
         savedZoom: Double? = nil,
         closeOnFocusLoss: Bool = true,
         animated: Bool = true,
@@ -168,29 +168,94 @@ struct PageItem: Codable, Identifiable, Hashable {
 
         allowNewWindows = try container.decodeIfPresent(Bool.self, forKey: .allowNewWindows) ?? true
         navigationPolicy = try container.decodeIfPresent(NavigationPolicy.self, forKey: .navigationPolicy) ?? .inPlace
-        keepNavigatedPage = try container.decodeIfPresent(Bool.self, forKey: .keepNavigatedPage) ?? true
+        keepNavigatedPage = try container.decodeIfPresent(Bool.self, forKey: .keepNavigatedPage) ?? false
         customHeaders = try container.decodeIfPresent([HTTPHeader].self, forKey: .customHeaders) ?? []
 
-        width = try container.decodeIfPresent(Double.self, forKey: .width) ?? 400
-        height = try container.decodeIfPresent(Double.self, forKey: .height) ?? 600
+        width = try container.decodeIfPresent(Double.self, forKey: .width) ?? 360
+        height = try container.decodeIfPresent(Double.self, forKey: .height) ?? 480
         resizable = try container.decodeIfPresent(Bool.self, forKey: .resizable) ?? true
-        rememberSize = try container.decodeIfPresent(Bool.self, forKey: .rememberSize) ?? true
+        rememberSize = try container.decodeIfPresent(Bool.self, forKey: .rememberSize) ?? false
         savedWidth = try container.decodeIfPresent(Double.self, forKey: .savedWidth)
         savedHeight = try container.decodeIfPresent(Double.self, forKey: .savedHeight)
 
-        toolbarOverlay = try container.decodeIfPresent(Bool.self, forKey: .toolbarOverlay) ?? false
-        toolbarOverlayOpacity = try container.decodeIfPresent(Double.self, forKey: .toolbarOverlayOpacity) ?? 0.85
+        toolbarOverlay = try container.decodeIfPresent(Bool.self, forKey: .toolbarOverlay) ?? true
+        toolbarOverlayOpacity = try container.decodeIfPresent(Double.self, forKey: .toolbarOverlayOpacity) ?? 0.5
         showZoomButtons = try container.decodeIfPresent(Bool.self, forKey: .showZoomButtons) ?? true
         showReloadButton = try container.decodeIfPresent(Bool.self, forKey: .showReloadButton) ?? true
         showBackForwardButtons = try container.decodeIfPresent(Bool.self, forKey: .showBackForwardButtons) ?? true
 
         defaultZoom = try container.decodeIfPresent(Double.self, forKey: .defaultZoom) ?? 1.0
-        rememberZoom = try container.decodeIfPresent(Bool.self, forKey: .rememberZoom) ?? true
+        rememberZoom = try container.decodeIfPresent(Bool.self, forKey: .rememberZoom) ?? false
         savedZoom = try container.decodeIfPresent(Double.self, forKey: .savedZoom)
 
         closeOnFocusLoss = try container.decodeIfPresent(Bool.self, forKey: .closeOnFocusLoss) ?? true
         animated = try container.decodeIfPresent(Bool.self, forKey: .animated) ?? true
         enableKeyboardShortcuts = try container.decodeIfPresent(Bool.self, forKey: .enableKeyboardShortcuts) ?? true
+    }
+
+    init(defaults: PageDefaults) {
+        self.init(
+            allowNewWindows: defaults.allowNewWindows,
+            navigationPolicy: defaults.navigationPolicy,
+            keepNavigatedPage: defaults.keepNavigatedPage,
+            width: defaults.width,
+            height: defaults.height,
+            resizable: defaults.resizable,
+            rememberSize: defaults.rememberSize,
+            toolbarOverlay: defaults.toolbarOverlay,
+            toolbarOverlayOpacity: defaults.toolbarOverlayOpacity,
+            showZoomButtons: defaults.showZoomButtons,
+            showReloadButton: defaults.showReloadButton,
+            showBackForwardButtons: defaults.showBackForwardButtons,
+            defaultZoom: defaults.defaultZoom,
+            rememberZoom: defaults.rememberZoom,
+            closeOnFocusLoss: defaults.closeOnFocusLoss,
+            animated: defaults.animated,
+            enableKeyboardShortcuts: defaults.enableKeyboardShortcuts
+        )
+    }
+
+    var behaviorSettings: PageDefaults {
+        get {
+            PageDefaults(
+                allowNewWindows: allowNewWindows,
+                navigationPolicy: navigationPolicy,
+                keepNavigatedPage: keepNavigatedPage,
+                width: width,
+                height: height,
+                resizable: resizable,
+                rememberSize: rememberSize,
+                toolbarOverlay: toolbarOverlay,
+                toolbarOverlayOpacity: toolbarOverlayOpacity,
+                showZoomButtons: showZoomButtons,
+                showReloadButton: showReloadButton,
+                showBackForwardButtons: showBackForwardButtons,
+                defaultZoom: defaultZoom,
+                rememberZoom: rememberZoom,
+                closeOnFocusLoss: closeOnFocusLoss,
+                animated: animated,
+                enableKeyboardShortcuts: enableKeyboardShortcuts
+            )
+        }
+        set {
+            allowNewWindows = newValue.allowNewWindows
+            navigationPolicy = newValue.navigationPolicy
+            keepNavigatedPage = newValue.keepNavigatedPage
+            width = newValue.width
+            height = newValue.height
+            resizable = newValue.resizable
+            rememberSize = newValue.rememberSize
+            toolbarOverlay = newValue.toolbarOverlay
+            toolbarOverlayOpacity = newValue.toolbarOverlayOpacity
+            showZoomButtons = newValue.showZoomButtons
+            showReloadButton = newValue.showReloadButton
+            showBackForwardButtons = newValue.showBackForwardButtons
+            defaultZoom = newValue.defaultZoom
+            rememberZoom = newValue.rememberZoom
+            closeOnFocusLoss = newValue.closeOnFocusLoss
+            animated = newValue.animated
+            enableKeyboardShortcuts = newValue.enableKeyboardShortcuts
+        }
     }
 
     var effectiveHTTPHeaders: [(name: String, value: String)] {

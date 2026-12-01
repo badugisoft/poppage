@@ -6,6 +6,7 @@
 - `Sources/PopPage/AppDelegate.swift`: Management window lifecycle (`NSHostingController`) and `--screenshot-{page,settings,popover}` launch flags.
 - `Sources/PopPage/Models/`:
   - `PageItem.swift`: Per-page configuration (`Codable` with defaults for missing keys) and `HTTPHeader`.
+  - `PageDefaults.swift`: `PageDefaults` configuration and `PageDefaultsStore` (`UserDefaults`-backed defaults for newly created pages).
   - `PageStore.swift`: `pages.json` persistence and CRUD operations.
 - `Sources/PopPage/Services/`:
   - `ImageStore.swift`: Icon/favicon file storage and menu bar resizing.
@@ -19,7 +20,7 @@
 - `Sources/PopPage/Popover/`:
   - `PopoverContentViewController.swift`, `WebViewCoordinator.swift`: Bottom toolbar (standard/overlay), `WKWebView`, resize grip, navigation/new-window policies, and local keyboard shortcuts.
 - `Sources/PopPage/UI/`:
-  - `ManagerView.swift`, `PageEditorView.swift`, `AppSettingsView.swift`, `IconPreview.swift`, `WebsiteDataSelectionToggles.swift`: Management sidebar, page editor, and Settings tab.
+  - `ManagerView.swift`, `PageEditorView.swift`, `PageDefaultsView.swift`, `PageBehaviorSections.swift`, `AppSettingsView.swift`, `IconPreview.swift`, `WebsiteDataSelectionToggles.swift`: Management sidebar, page editor, dedicated default page settings view, shared popover/navigation/toolbar form sections, and Settings tab.
 
 ## Key Implementation Notes
 

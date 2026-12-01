@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "需要在“系统设置” > “通用” > “登录项”中批准。";
 "settings.launchAtLoginError" = "无法更新登录时启动设置：%@";
 "settings.language" = "语言";
+
+"settings.section.pageDefaults" = "默认页面设置";
+"settings.pageDefaults.caption" = "添加新页面时应用。";
+"settings.pageDefaults.reset" = "恢复默认值";
 "settings.language.system" = "系统默认";
 "settings.section.shortcuts" = "键盘快捷键";
 "settings.shortcuts.enable" = "启用键盘快捷键";

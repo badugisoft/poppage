@@ -4,6 +4,7 @@ struct SettingsBackup: Codable {
     var version: Int
     var exportedAt: Date
     var appLanguage: String?
+    var pageDefaults: PageDefaults?
     var pages: [PageItem]
     var customIcons: [String: Data]?
 
@@ -11,12 +12,14 @@ struct SettingsBackup: Codable {
         version: Int = 1,
         exportedAt: Date = Date(),
         appLanguage: String? = nil,
+        pageDefaults: PageDefaults? = nil,
         pages: [PageItem],
         customIcons: [String: Data]? = nil
     ) {
         self.version = version
         self.exportedAt = exportedAt
         self.appLanguage = appLanguage
+        self.pageDefaults = pageDefaults
         self.pages = pages
         self.customIcons = customIcons
     }
@@ -52,6 +55,7 @@ enum SettingsTransfer {
             version: 1,
             exportedAt: Date(),
             appLanguage: language.rawValue,
+            pageDefaults: PageDefaultsStore.shared.defaults,
             pages: pages,
             customIcons: icons.isEmpty ? nil : icons
         )
@@ -88,6 +92,10 @@ enum SettingsTransfer {
         }
 
         PageStore.shared.pages = backup.pages
+
+        if let defaults = backup.pageDefaults {
+            PageDefaultsStore.shared.defaults = defaults
+        }
 
         if let langRaw = backup.appLanguage, let lang = AppLanguage(rawValue: langRaw) {
             LocalizationManager.shared.language = lang

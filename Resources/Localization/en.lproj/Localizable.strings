@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "Approval is required in System Settings > General > Login Items.";
 "settings.launchAtLoginError" = "Unable to update Launch at Login setting: %@";
 "settings.language" = "Language";
+
+"settings.section.pageDefaults" = "Default Page Settings";
+"settings.pageDefaults.caption" = "Applied when creating new pages.";
+"settings.pageDefaults.reset" = "Reset to Defaults";
 "settings.language.system" = "System Default";
 "settings.section.shortcuts" = "Keyboard Shortcuts";
 "settings.shortcuts.enable" = "Enable Keyboard Shortcuts";

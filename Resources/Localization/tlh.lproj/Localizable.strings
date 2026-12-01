@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "System Settings > General > Login ItemsDaq chaw' poQ.";
 "settings.launchAtLoginError" = "taghDI' SeH choHlaHbe': %@";
 "settings.language" = "Hol";
+
+"settings.section.pageDefaults" = "ghItlh motlh SeHlaw";
+"settings.pageDefaults.caption" = "ghItlh chu' chenmoHlu'DI' lo'lu'.";
+"settings.pageDefaults.reset" = "motlh bIghHa'";
 "settings.language.system" = "pat motlh";
 "settings.section.shortcuts" = "leQ tIn";
 "settings.shortcuts.enable" = "leQ tIn lo'";

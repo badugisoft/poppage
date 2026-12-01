@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "Se requiere aprobación en Ajustes del Sistema > General > Ítems de inicio.";
 "settings.launchAtLoginError" = "No se pudo actualizar el inicio automático: %@";
 "settings.language" = "Idioma";
+
+"settings.section.pageDefaults" = "Ajustes predeterminados de página";
+"settings.pageDefaults.caption" = "Se aplica al crear nuevas páginas.";
+"settings.pageDefaults.reset" = "Restablecer valores";
 "settings.language.system" = "Predeterminado del sistema";
 "settings.section.shortcuts" = "Atajos de teclado";
 "settings.shortcuts.enable" = "Activar atajos de teclado";

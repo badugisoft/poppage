@@ -118,6 +118,10 @@
 "settings.requiresApproval" = "Genehmigung in Systemeinstellungen > Allgemein > Anmeldeobjekte erforderlich.";
 "settings.launchAtLoginError" = "Anmeldeobjekt konnte nicht aktualisiert werden: %@";
 "settings.language" = "Sprache";
+
+"settings.section.pageDefaults" = "Standard-Seiteneinstellungen";
+"settings.pageDefaults.caption" = "Wird beim Erstellen neuer Seiten angewendet.";
+"settings.pageDefaults.reset" = "Zurücksetzen";
 "settings.language.system" = "Systemstandard";
 "settings.section.shortcuts" = "Tastaturkurzbefehle";
 "settings.shortcuts.enable" = "Tastaturkurzbefehle aktivieren";
