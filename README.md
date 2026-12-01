@@ -63,6 +63,7 @@ brew upgrade --cask poppage
 - **New Window & Navigation Policies**:
   - Open new window links (`target="_blank"`, etc.) in the default external browser
   - Configure page navigation behavior (`Do Not Navigate` / `Open in External Browser` / `Navigate in Popover`)
+  - Choose whether to keep the navigated page or reset to the original URL when reopening the popover
 - **Custom HTTP Headers**: Add, toggle, and remove per-page HTTP/HTTPS request headers (including `User-Agent`)
 - **Website Data Management**: Selectively clear Cookies, Storage, or Cache per page (by domain) or across all pages from Settings
 - **Popover Size & Resizing**: Set default width/height, resize via the bottom-right grip, and optionally remember modified sizes

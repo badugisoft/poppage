@@ -63,6 +63,7 @@ brew upgrade --cask poppage
 - **Richtlinien für neue Fenster & Navigation**:
   - Links für neue Fenster (`target="_blank"` usw.) im Standardbrowser öffnen
   - Seitennavigation konfigurieren (`Nicht navigieren` / `Im externen Browser öffnen` / `Im Popover navigieren`)
+  - Festlegen, ob die besuchte Seite beim erneuten Öffnen des Popovers beibehalten oder auf die ursprüngliche URL zurückgesetzt wird
 - **Benutzerdefinierte HTTP-Header**: HTTP/HTTPS-Anfrage-Header pro Seite (einschließlich `User-Agent`) hinzufügen, umschalten und entfernen
 - **Website-Datenverwaltung**: Cookies, Speicher oder Cache selektiv pro Seite (nach Domain) oder für alle Seiten in den Einstellungen löschen
 - **Popover-Größe & Größenänderung**: Standardbreite/-höhe festlegen, unten rechts per Griff anpassen und geänderte Größen optional merken

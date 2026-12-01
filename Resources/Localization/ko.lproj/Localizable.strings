@@ -89,6 +89,7 @@
 "editor.section.navigation" = "링크 및 이동";
 "editor.allowNewWindows" = "새 창 링크를 외부 브라우저로 열기";
 "editor.navigationPolicy" = "페이지 이동";
+"editor.keepNavigatedPage" = "이동한 페이지 유지";
 
 "editor.section.headers" = "HTTP 헤더";
 "editor.headers.namePrompt" = "헤더 이름";

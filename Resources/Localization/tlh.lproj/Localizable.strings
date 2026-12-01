@@ -89,6 +89,7 @@
 "editor.section.navigation" = "rarwI' & vIH";
 "editor.allowNewWindows" = "Qorwagh chu' rarwI' Hur navwI'Daq poSmoH";
 "editor.navigationPolicy" = "ghItlh vIH";
+"editor.keepNavigatedPage" = "ghItlh vIHta'bogh pol";
 
 "editor.section.headers" = "HTTP Headers";
 "editor.headers.namePrompt" = "Header pong";

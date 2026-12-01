@@ -68,6 +68,7 @@ struct PageItem: Codable, Identifiable, Hashable {
 
     var allowNewWindows: Bool
     var navigationPolicy: NavigationPolicy
+    var keepNavigatedPage: Bool
     var customHeaders: [HTTPHeader]
 
     var width: Double
@@ -102,6 +103,7 @@ struct PageItem: Codable, Identifiable, Hashable {
         imageIsTemplate: Bool = false,
         allowNewWindows: Bool = true,
         navigationPolicy: NavigationPolicy = .inPlace,
+        keepNavigatedPage: Bool = true,
         customHeaders: [HTTPHeader] = [],
         width: Double = 400,
         height: Double = 600,
@@ -131,6 +133,7 @@ struct PageItem: Codable, Identifiable, Hashable {
         self.imageIsTemplate = imageIsTemplate
         self.allowNewWindows = allowNewWindows
         self.navigationPolicy = navigationPolicy
+        self.keepNavigatedPage = keepNavigatedPage
         self.customHeaders = customHeaders
         self.width = width
         self.height = height
@@ -165,6 +168,7 @@ struct PageItem: Codable, Identifiable, Hashable {
 
         allowNewWindows = try container.decodeIfPresent(Bool.self, forKey: .allowNewWindows) ?? true
         navigationPolicy = try container.decodeIfPresent(NavigationPolicy.self, forKey: .navigationPolicy) ?? .inPlace
+        keepNavigatedPage = try container.decodeIfPresent(Bool.self, forKey: .keepNavigatedPage) ?? true
         customHeaders = try container.decodeIfPresent([HTTPHeader].self, forKey: .customHeaders) ?? []
 
         width = try container.decodeIfPresent(Double.self, forKey: .width) ?? 400

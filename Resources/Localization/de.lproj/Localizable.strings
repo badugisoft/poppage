@@ -89,6 +89,7 @@
 "editor.section.navigation" = "Links & Navigation";
 "editor.allowNewWindows" = "Links für neue Fenster im externen Browser öffnen";
 "editor.navigationPolicy" = "Seitennavigation";
+"editor.keepNavigatedPage" = "Besuchte Seite beibehalten";
 
 "editor.section.headers" = "HTTP-Header";
 "editor.headers.namePrompt" = "Header-Name";

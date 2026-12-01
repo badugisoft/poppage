@@ -89,6 +89,7 @@
 "editor.section.navigation" = "リンクと移動";
 "editor.allowNewWindows" = "新しいウインドウのリンクを外部ブラウザで開く";
 "editor.navigationPolicy" = "ページ移動";
+"editor.keepNavigatedPage" = "移動したページを維持";
 
 "editor.section.headers" = "HTTP ヘッダー";
 "editor.headers.namePrompt" = "ヘッダー名";

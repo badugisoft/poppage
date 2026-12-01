@@ -63,6 +63,7 @@ brew upgrade --cask poppage
 - **Qorwagh chu' & vIH SeH**:
   - Qorwagh chu' rarwI' (`target="_blank"`, etc.) Hur motlh navwI'Daq poSmoH
   - ghItlh vIH mIw wIv (`vIHQo'` / `Hur navwI'Daq poSmoH` / `naDev vIH`)
+  - Qorwagh poSmoHqa'DI' ghItlh vIHta'bogh pol pagh mung URL chegh wIv
 - **HTTP Headers**: Hoch ghItlhDaq HTTP/HTTPS Headers (`User-Agent` ngaSbogh) chel, chu'/chu'Ha', teq
 - **web De' SeH**: Hoch DaqDaq pagh SeHlawDaq Cookies, ngevwI', qawHaq joq wIvtaHvIS Qaw'
 - **Popover tIn & choH**: motlh juch/'ab cher, bIng nIHDaq tIn choH, 'ej choHta'bogh tIn qaw

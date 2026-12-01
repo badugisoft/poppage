@@ -227,11 +227,35 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
     func openPopover() {
         guard let button = statusItem.button else { return }
         onWillOpen?(page.id)
+        resetToOriginalURLIfNeeded()
         popover.contentSize = contentSize(for: page)
         contentVC.setZoom(page.effectiveZoom)
         NSApp.activate(ignoringOtherApps: true)
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeFirstResponder(webView)
+    }
+
+    private func resetToOriginalURLIfNeeded() {
+        guard !page.keepNavigatedPage, let targetURL = page.normalizedURL else { return }
+        if !urlsMatch(webView.url, targetURL) {
+            loadCurrentURL()
+        }
+    }
+
+    private func urlsMatch(_ lhs: URL?, _ rhs: URL?) -> Bool {
+        guard let lhs, let rhs else { return lhs == rhs }
+        if lhs == rhs { return true }
+        guard var lhsComponents = URLComponents(url: lhs, resolvingAgainstBaseURL: true),
+              var rhsComponents = URLComponents(url: rhs, resolvingAgainstBaseURL: true) else {
+            return false
+        }
+        lhsComponents.scheme = lhsComponents.scheme?.lowercased()
+        rhsComponents.scheme = rhsComponents.scheme?.lowercased()
+        lhsComponents.host = lhsComponents.host?.lowercased()
+        rhsComponents.host = rhsComponents.host?.lowercased()
+        if lhsComponents.path.isEmpty { lhsComponents.path = "/" }
+        if rhsComponents.path.isEmpty { rhsComponents.path = "/" }
+        return lhsComponents == rhsComponents
     }
 
     func closePopover() {

@@ -89,6 +89,7 @@
 "editor.section.navigation" = "Liens et navigation";
 "editor.allowNewWindows" = "Ouvrir les liens nouvelle fenêtre dans le navigateur externe";
 "editor.navigationPolicy" = "Navigation de page";
+"editor.keepNavigatedPage" = "Conserver la page visitée";
 
 "editor.section.headers" = "En-têtes HTTP";
 "editor.headers.namePrompt" = "Nom de l'en-tête";

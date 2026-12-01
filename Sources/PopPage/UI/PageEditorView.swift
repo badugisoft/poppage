@@ -227,6 +227,8 @@ struct PageEditorView: View {
                         Text(policy.displayName).tag(policy)
                     }
                 }
+
+                Toggle(L10n.tr("editor.keepNavigatedPage", default: "Keep navigated page"), isOn: $page.keepNavigatedPage)
             }
 
             Section(L10n.tr("editor.section.headers", default: "HTTP Headers")) {

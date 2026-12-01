@@ -89,6 +89,7 @@
 "editor.section.navigation" = "链接与导航";
 "editor.allowNewWindows" = "在外部浏览器中打开新窗口链接";
 "editor.navigationPolicy" = "页面导航";
+"editor.keepNavigatedPage" = "保留已跳转的页面";
 
 "editor.section.headers" = "HTTP 请求头";
 "editor.headers.namePrompt" = "请求头名称";
