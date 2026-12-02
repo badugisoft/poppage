@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
 ### Added
 - Automatic in-app updates powered by **Sparkle 2** (`UpdateManager`), with **Check for Updates…** in App Settings, the status bar context menu, and the application menu, plus toggles for automatic update checking and downloading
 - Automated EdDSA-signed `appcast.xml` generation and `Sparkle.framework` embedding/signing in the release workflow
@@ -46,7 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8 localizations: English, Korean, Simplified Chinese, Japanese, Spanish, German, French, and Klingon
 - Signed & notarized macOS `.dmg` and `.zip` release packaging
 
-[Unreleased]: https://github.com/badugisoft/poppage/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/badugisoft/poppage/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/badugisoft/poppage/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/badugisoft/poppage/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/badugisoft/poppage/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/badugisoft/poppage/compare/v0.1.0...v0.1.1
