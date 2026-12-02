@@ -166,3 +166,8 @@
 "settings.websiteData.alert.cancel" = "取消";
 "settings.websiteData.alert.confirm" = "全部清除";
 "settings.websiteData.alert.message" = "将删除所有页面的所选网站数据并重新加载已打开的页面。";
+"menu.checkForUpdates" = "检查更新…";
+"context.checkForUpdates" = "检查更新…";
+"settings.checkForUpdates" = "检查更新…";
+"settings.automaticallyChecksForUpdates" = "自动检查更新";
+"settings.automaticallyDownloadsUpdates" = "自动下载更新";

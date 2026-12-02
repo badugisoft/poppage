@@ -166,3 +166,8 @@
 "settings.websiteData.alert.cancel" = "キャンセル";
 "settings.websiteData.alert.confirm" = "すべて消去";
 "settings.websiteData.alert.message" = "すべてのページの選択した Web サイトデータを削除し、開いているページを再読み込みします。";
+"menu.checkForUpdates" = "アップデートを確認…";
+"context.checkForUpdates" = "アップデートを確認…";
+"settings.checkForUpdates" = "アップデートを確認…";
+"settings.automaticallyChecksForUpdates" = "自動的にアップデートを確認";
+"settings.automaticallyDownloadsUpdates" = "自動的にアップデートをダウンロード";

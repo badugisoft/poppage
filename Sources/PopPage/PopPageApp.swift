@@ -25,6 +25,13 @@ enum MainMenuBuilder {
         let appMenuItem = NSMenuItem()
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: L10n.tr("menu.about", default: "About PopPage"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        let checkUpdatesItem = NSMenuItem(
+            title: L10n.tr("menu.checkForUpdates", default: "Check for Updates…"),
+            action: #selector(MainMenuActionHandler.checkForUpdates(_:)),
+            keyEquivalent: ""
+        )
+        checkUpdatesItem.target = MainMenuActionHandler.shared
+        appMenu.addItem(checkUpdatesItem)
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: L10n.tr("menu.hide", default: "Hide PopPage"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(withTitle: L10n.tr("menu.quit", default: "Quit PopPage"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
@@ -55,5 +62,14 @@ enum MainMenuBuilder {
         mainMenu.addItem(windowMenuItem)
 
         return mainMenu
+    }
+}
+
+@MainActor
+private final class MainMenuActionHandler: NSObject {
+    static let shared = MainMenuActionHandler()
+
+    @objc func checkForUpdates(_ sender: Any?) {
+        UpdateManager.shared.checkForUpdates()
     }
 }

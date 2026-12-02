@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var languageObserver: NSObjectProtocol?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        _ = UpdateManager.shared
         StatusBarManager.shared.start(with: PageStore.shared)
         StatusBarManager.shared.onOpenManager = { [weak self] in
             self?.openManagerWindow()

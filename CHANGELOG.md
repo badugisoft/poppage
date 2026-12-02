@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Automatic in-app updates powered by **Sparkle 2** (`UpdateManager`), with **Check for Updates…** in App Settings, the status bar context menu, and the application menu, plus toggles for automatic update checking and downloading
+- Automated EdDSA-signed `appcast.xml` generation and `Sparkle.framework` embedding/signing in the release workflow
+
 ## [0.3.0] - 2026-12-02
 
 ### Added

@@ -25,8 +25,12 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           VERSION="${TAG#v}"
+          BASE_VERSION="${VERSION%%-*}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
+          BUILD_NUMBER=$((10#${MAJOR:-0} * 10000 + 10#${MINOR:-0} * 100 + 10#${PATCH:-0}))
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
 
       - name: Import Apple Developer ID certificate
         env:
@@ -52,18 +56,31 @@ jobs:
 
           APP_DIR="build/PopPage.app"
           rm -rf "$APP_DIR"
-          mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
+          mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources" "$APP_DIR/Contents/Frameworks"
           cp ".build/release/PopPage" "$APP_DIR/Contents/MacOS/PopPage"
           cp "Resources/Info.plist" "$APP_DIR/Contents/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ steps.version.outputs.version }}" "$APP_DIR/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ steps.version.outputs.build_number }}" "$APP_DIR/Contents/Info.plist"
           cp "Resources/AppIcon.icns" "$APP_DIR/Contents/Resources/AppIcon.icns"
           cp -R Resources/Localization/*.lproj "$APP_DIR/Contents/Resources/"
+
+          SPARKLE_FRAMEWORK=".build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework"
+          ditto "$SPARKLE_FRAMEWORK" "$APP_DIR/Contents/Frameworks/Sparkle.framework"
+          if ! otool -l "$APP_DIR/Contents/MacOS/PopPage" | grep -q "@executable_path/../Frameworks"; then
+            install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP_DIR/Contents/MacOS/PopPage"
+          fi
 
       - name: Sign PopPage.app
         env:
           MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
         run: |
-          codesign --force --deep --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "build/PopPage.app"
+          SPARKLE_DIR="build/PopPage.app/Contents/Frameworks/Sparkle.framework"
+          codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$SPARKLE_DIR/Versions/B/XPCServices/Downloader.xpc"
+          codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$SPARKLE_DIR/Versions/B/XPCServices/Installer.xpc"
+          codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$SPARKLE_DIR/Versions/B/Autoupdate"
+          codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$SPARKLE_DIR/Versions/B/Updater.app"
+          codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$SPARKLE_DIR"
+          codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "build/PopPage.app"
           codesign --verify --deep --strict --verbose=2 "build/PopPage.app"
 
       - name: Notarize and staple PopPage.app
@@ -138,6 +155,27 @@ jobs:
           print(f"{notes}\n\n---\n\n{compare_line}")
           PY
 
+      - name: Generate Sparkle appcast
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          APPCAST_STAGE="$RUNNER_TEMP/appcast-stage"
+          KEY_FILE="$RUNNER_TEMP/sparkle_ed_private_key"
+          rm -rf "$APPCAST_STAGE"
+          mkdir -p "$APPCAST_STAGE"
+          cp "dist/PopPage-${VERSION}-macOS.zip" "$APPCAST_STAGE/"
+          cp "dist/release_notes.md" "$APPCAST_STAGE/PopPage-${VERSION}-macOS.md"
+          printf '%s' "$SPARKLE_ED_PRIVATE_KEY" > "$KEY_FILE"
+          .build/artifacts/sparkle/Sparkle/bin/generate_appcast \
+            --ed-key-file "$KEY_FILE" \
+            --download-url-prefix "https://github.com/${{ github.repository }}/releases/download/${TAG}/" \
+            "$APPCAST_STAGE"
+          rm -f "$KEY_FILE"
+          cp "$APPCAST_STAGE/appcast.xml" "dist/appcast.xml"
+          rm -rf "$APPCAST_STAGE"
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -148,6 +186,7 @@ jobs:
             "dist/PopPage-${VERSION}-macOS.dmg" \
             "dist/PopPage-${VERSION}-macOS.zip" \
             "dist/SHA256SUMS.txt" \
+            "dist/appcast.xml" \
             --title "PopPage ${TAG}" \
             --notes-file "dist/release_notes.md"
 

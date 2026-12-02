@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct AppSettingsView: View {
     @ObservedObject private var l10n = LocalizationManager.shared
+    @ObservedObject private var updateManager = UpdateManager.shared
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var requiresApproval = LaunchAtLogin.requiresApproval
     @State private var errorMessage: String?
@@ -112,7 +113,28 @@ struct AppSettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
+                    Button(L10n.tr("settings.checkForUpdates", default: "Check for Updates…")) {
+                        updateManager.checkForUpdates()
+                    }
+                    .disabled(!updateManager.canCheckForUpdates)
                 }
+
+                Toggle(
+                    L10n.tr("settings.automaticallyChecksForUpdates", default: "Automatically Check for Updates"),
+                    isOn: Binding(
+                        get: { updateManager.automaticallyChecksForUpdates },
+                        set: { updateManager.automaticallyChecksForUpdates = $0 }
+                    )
+                )
+
+                Toggle(
+                    L10n.tr("settings.automaticallyDownloadsUpdates", default: "Automatically Download Updates"),
+                    isOn: Binding(
+                        get: { updateManager.automaticallyDownloadsUpdates },
+                        set: { updateManager.automaticallyDownloadsUpdates = $0 }
+                    )
+                )
+                .disabled(!updateManager.automaticallyChecksForUpdates)
             }
         }
         .formStyle(.grouped)

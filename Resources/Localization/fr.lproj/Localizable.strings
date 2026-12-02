@@ -166,3 +166,8 @@
 "settings.websiteData.alert.cancel" = "Annuler";
 "settings.websiteData.alert.confirm" = "Tout effacer";
 "settings.websiteData.alert.message" = "Les données de site web sélectionnées sur toutes les pages seront supprimées et les pages ouvertes seront rechargées.";
+"menu.checkForUpdates" = "Rechercher des mises à jour…";
+"context.checkForUpdates" = "Rechercher des mises à jour…";
+"settings.checkForUpdates" = "Rechercher des mises à jour…";
+"settings.automaticallyChecksForUpdates" = "Rechercher automatiquement les mises à jour";
+"settings.automaticallyDownloadsUpdates" = "Télécharger automatiquement les mises à jour";

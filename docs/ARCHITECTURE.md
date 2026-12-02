@@ -14,6 +14,7 @@
   - `LaunchAtLogin.swift`: Login item registration via `SMAppService.mainApp`.
   - `L10n.swift`: Runtime `.lproj` bundle resolution (`LocalizationManager`) and `.appLanguageDidChange` notifications.
   - `SettingsTransfer.swift`: JSON `SettingsBackup` export/import (pages, base64 custom icons, language) with `lastPathComponent` filename sanitization.
+  - `UpdateManager.swift`: Sparkle 2 (`SPUStandardUpdaterController`) wrapper for automatic update checks/downloads, manual update checks, and foreground activation for `LSUIElement` update windows.
   - `WebsiteDataService.swift`: Selective `WKWebsiteDataStore.default()` cleanup for Cookies, Storage, and Cache (per-domain host matching or global reset).
 - `Sources/PopPage/StatusBar/`:
   - `StatusBarManager.swift`, `PageStatusItem.swift`: `NSStatusItem` and `NSPopover` lifecycle.

@@ -166,3 +166,8 @@
 "settings.websiteData.alert.cancel" = "Cancel";
 "settings.websiteData.alert.confirm" = "Clear All";
 "settings.websiteData.alert.message" = "Selected website data across all pages will be deleted and open pages will reload.";
+"menu.checkForUpdates" = "Check for Updates…";
+"context.checkForUpdates" = "Check for Updates…";
+"settings.checkForUpdates" = "Check for Updates…";
+"settings.automaticallyChecksForUpdates" = "Automatically Check for Updates";
+"settings.automaticallyDownloadsUpdates" = "Automatically Download Updates";

@@ -166,3 +166,8 @@
 "settings.websiteData.alert.cancel" = "취소";
 "settings.websiteData.alert.confirm" = "전체 삭제";
 "settings.websiteData.alert.message" = "모든 페이지의 선택한 웹 사이트 데이터를 삭제하고 열려 있는 페이지를 새로고침합니다.";
+"menu.checkForUpdates" = "업데이트 확인…";
+"context.checkForUpdates" = "업데이트 확인…";
+"settings.checkForUpdates" = "업데이트 확인…";
+"settings.automaticallyChecksForUpdates" = "자동으로 업데이트 확인";
+"settings.automaticallyDownloadsUpdates" = "자동으로 업데이트 다운로드";

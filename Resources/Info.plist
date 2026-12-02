@@ -39,6 +39,12 @@
     <true/>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <key>SUFeedURL</key>
+    <string>https://github.com/badugisoft/poppage/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key>
+    <string>FWFIgJNW92G/aiyMdki97ueIFKY1Ok4hd3E2zSJu7zM=</string>
+    <key>SUEnableAutomaticChecks</key>
+    <true/>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsArbitraryLoads</key>

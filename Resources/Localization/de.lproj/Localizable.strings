@@ -166,3 +166,8 @@
 "settings.websiteData.alert.cancel" = "Abbrechen";
 "settings.websiteData.alert.confirm" = "Alle löschen";
 "settings.websiteData.alert.message" = "Ausgewählte Website-Daten für alle Seiten werden gelöscht und geöffnete Seiten werden neu geladen.";
+"menu.checkForUpdates" = "Nach Updates suchen…";
+"context.checkForUpdates" = "Nach Updates suchen…";
+"settings.checkForUpdates" = "Nach Updates suchen…";
+"settings.automaticallyChecksForUpdates" = "Automatisch nach Updates suchen";
+"settings.automaticallyDownloadsUpdates" = "Updates automatisch laden";

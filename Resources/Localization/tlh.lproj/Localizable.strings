@@ -166,3 +166,8 @@
 "settings.websiteData.alert.cancel" = "qIl";
 "settings.websiteData.alert.confirm" = "Hoch Qaw'";
 "settings.websiteData.alert.message" = "Hoch DaqmeyDaq web De' wIvlu'pu'bogh Qaw'lu' 'ej Daqmey poS rarqa'lu'.";
+"menu.checkForUpdates" = "De' chu' nej…";
+"context.checkForUpdates" = "De' chu' nej…";
+"settings.checkForUpdates" = "De' chu' nej…";
+"settings.automaticallyChecksForUpdates" = "De' chu' nejchoH";
+"settings.automaticallyDownloadsUpdates" = "De' chu' SuqchoH";

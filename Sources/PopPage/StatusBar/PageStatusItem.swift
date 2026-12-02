@@ -294,6 +294,15 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
         manageItem.target = self
         menu.addItem(manageItem)
 
+        let checkUpdatesItem = NSMenuItem(
+            title: L10n.tr("context.checkForUpdates", default: "Check for Updates…"),
+            action: #selector(menuCheckForUpdates),
+            keyEquivalent: ""
+        )
+        checkUpdatesItem.target = self
+        checkUpdatesItem.isEnabled = UpdateManager.shared.canCheckForUpdates
+        menu.addItem(checkUpdatesItem)
+
         let quitItem = NSMenuItem(
             title: L10n.tr("context.quit", default: "Quit PopPage"),
             action: #selector(menuQuit),
@@ -329,6 +338,10 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
 
     @objc private func menuOpenManager() {
         onOpenManager?()
+    }
+
+    @objc private func menuCheckForUpdates() {
+        UpdateManager.shared.checkForUpdates()
     }
 
     @objc private func menuQuit() {
