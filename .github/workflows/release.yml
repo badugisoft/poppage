@@ -170,6 +170,7 @@ jobs:
           printf '%s' "$SPARKLE_ED_PRIVATE_KEY" > "$KEY_FILE"
           .build/artifacts/sparkle/Sparkle/bin/generate_appcast \
             --ed-key-file "$KEY_FILE" \
+            --embed-release-notes \
             --download-url-prefix "https://github.com/${{ github.repository }}/releases/download/${TAG}/" \
             "$APPCAST_STAGE"
           rm -f "$KEY_FILE"
