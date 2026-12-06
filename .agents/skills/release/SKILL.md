@@ -59,3 +59,5 @@ git tag -a "vX.Y.Z" -m "Release vX.Y.Z"
 git push origin "vX.Y.Z"
 ```
 GitHub Actions (`.github/workflows/release.yml`) will automatically build an Apple Silicon `.app`, codesign, notarize, package `.dmg` and `.zip`, extract notes + compare link from `CHANGELOG.md`, and publish the GitHub Release.
+
+> Do **not** run `make install` or `open /Applications/PopPage.app` during a release; the installed app updates via Sparkle auto-update once the GitHub Release is published.
