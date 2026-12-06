@@ -5,6 +5,7 @@ struct PageDefaults: Codable, Equatable, Hashable {
     var allowNewWindows: Bool
     var navigationPolicy: NavigationPolicy
     var keepNavigatedPage: Bool
+    var autoReloadOnOpen: AutoReloadInterval
 
     var width: Double
     var height: Double
@@ -28,6 +29,7 @@ struct PageDefaults: Codable, Equatable, Hashable {
         allowNewWindows: Bool = true,
         navigationPolicy: NavigationPolicy = .inPlace,
         keepNavigatedPage: Bool = false,
+        autoReloadOnOpen: AutoReloadInterval = .never,
         width: Double = 360,
         height: Double = 480,
         resizable: Bool = true,
@@ -46,6 +48,7 @@ struct PageDefaults: Codable, Equatable, Hashable {
         self.allowNewWindows = allowNewWindows
         self.navigationPolicy = navigationPolicy
         self.keepNavigatedPage = keepNavigatedPage
+        self.autoReloadOnOpen = autoReloadOnOpen
         self.width = width
         self.height = height
         self.resizable = resizable
@@ -67,6 +70,7 @@ struct PageDefaults: Codable, Equatable, Hashable {
         allowNewWindows = try container.decodeIfPresent(Bool.self, forKey: .allowNewWindows) ?? true
         navigationPolicy = try container.decodeIfPresent(NavigationPolicy.self, forKey: .navigationPolicy) ?? .inPlace
         keepNavigatedPage = try container.decodeIfPresent(Bool.self, forKey: .keepNavigatedPage) ?? false
+        autoReloadOnOpen = try container.decodeIfPresent(AutoReloadInterval.self, forKey: .autoReloadOnOpen) ?? .never
 
         width = try container.decodeIfPresent(Double.self, forKey: .width) ?? 360
         height = try container.decodeIfPresent(Double.self, forKey: .height) ?? 480

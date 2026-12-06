@@ -64,6 +64,7 @@ brew upgrade --cask poppage
   - Ouvrir les liens de nouvelle fenêtre (`target="_blank"`, etc.) dans le navigateur externe par défaut
   - Configurer la navigation de page (`Ne pas naviguer` / `Ouvrir dans un navigateur externe` / `Naviguer dans le popover`)
   - Choisir de conserver la page visitée ou de revenir à l'URL d'origine lors de la réouverture du popover
+  - Rechargement automatique optionnel à l'ouverture du popover (toujours ou après un intervalle configuré de 5 minutes à 1 jour)
 - **En-têtes HTTP personnalisés** : Ajoutez, activez/désactivez et supprimez des en-têtes HTTP/HTTPS par page (y compris `User-Agent`)
 - **Gestion des données de site web** : Effacez sélectivement les cookies, le stockage ou le cache par page (par domaine) ou pour toutes les pages depuis les Réglages
 - **Taille et redimensionnement** : Définissez la largeur/hauteur par défaut, redimensionnez via la poignée en bas à droite et mémorisez éventuellement la taille modifiée

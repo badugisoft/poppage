@@ -64,6 +64,7 @@ brew upgrade --cask poppage
   - Abre enlaces de nueva ventana (`target="_blank"`, etc.) en el navegador externo predeterminado
   - Configura el comportamiento de navegación (`No navegar` / `Abrir en navegador externo` / `Navegar en la ventana emergente`)
   - Elige si mantener la página visitada o restablecer la URL original al volver a abrir la ventana emergente
+  - Recarga automática opcional al abrir la ventana emergente (siempre o tras un intervalo configurado de 5 minutos a 1 día)
 - **Cabeceras HTTP personalizadas**: Añade, activa/desactiva y elimina cabeceras HTTP/HTTPS por página (incluido `User-Agent`)
 - **Gestión de datos del sitio web**: Borra selectivamente cookies, almacenamiento o caché por página (por dominio) o en todas las páginas desde Ajustes
 - **Tamaño y redimensionamiento**: Define ancho y alto predeterminados, cambia el tamaño desde la esquina inferior derecha y guarda opcionalmente el tamaño modificado

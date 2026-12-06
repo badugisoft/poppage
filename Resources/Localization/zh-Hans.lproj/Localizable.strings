@@ -40,6 +40,16 @@
 "navigationPolicy.block" = "不跳转";
 "navigationPolicy.openExternal" = "在外部浏览器中打开";
 "navigationPolicy.inPlace" = "在弹出窗口中跳转";
+"autoReload.never" = "关闭";
+"autoReload.always" = "始终";
+"autoReload.minutes5" = "5 分钟后";
+"autoReload.minutes10" = "10 分钟后";
+"autoReload.minutes30" = "30 分钟后";
+"autoReload.hours1" = "1 小时后";
+"autoReload.hours2" = "2 小时后";
+"autoReload.hours3" = "3 小时后";
+"autoReload.hours6" = "6 小时后";
+"autoReload.hours24" = "1 天后";
 
 /* Manager Sidebar & Empty State */
 "manager.untitled" = "未命名";
@@ -90,6 +100,7 @@
 "editor.allowNewWindows" = "在外部浏览器中打开新窗口链接";
 "editor.navigationPolicy" = "页面导航";
 "editor.keepNavigatedPage" = "保留已跳转的页面";
+"editor.autoReloadOnOpen" = "打开时自动刷新";
 
 "editor.section.headers" = "HTTP 请求头";
 "editor.headers.namePrompt" = "请求头名称";

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Per-page **Auto-Reload on Open** option (`autoReloadOnOpen`: Off, Always, or elapsed-time intervals from 5 minutes to 1 day), also configurable in Default Page Settings; skips duplicate reloads when WebKit or the page is already loading or freshly loaded
+
 ## [0.4.0] - 2026-12-02
 
 ### Added

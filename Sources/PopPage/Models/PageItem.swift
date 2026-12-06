@@ -28,6 +28,49 @@ enum NavigationPolicy: String, Codable, CaseIterable, Hashable {
     }
 }
 
+enum AutoReloadInterval: String, Codable, CaseIterable, Hashable {
+    case never
+    case always
+    case minutes5
+    case minutes10
+    case minutes30
+    case hours1
+    case hours2
+    case hours3
+    case hours6
+    case hours24
+
+    var timeInterval: TimeInterval? {
+        switch self {
+        case .never: return nil
+        case .always: return 0
+        case .minutes5: return 300
+        case .minutes10: return 600
+        case .minutes30: return 1800
+        case .hours1: return 3600
+        case .hours2: return 7200
+        case .hours3: return 10800
+        case .hours6: return 21600
+        case .hours24: return 86400
+        }
+    }
+
+    var displayName: String {
+        switch self {
+        case .never: return L10n.tr("autoReload.never", default: "Off")
+        case .always: return L10n.tr("autoReload.always", default: "Always")
+        case .minutes5: return L10n.tr("autoReload.minutes5", default: "After 5 minutes")
+        case .minutes10: return L10n.tr("autoReload.minutes10", default: "After 10 minutes")
+        case .minutes30: return L10n.tr("autoReload.minutes30", default: "After 30 minutes")
+        case .hours1: return L10n.tr("autoReload.hours1", default: "After 1 hour")
+        case .hours2: return L10n.tr("autoReload.hours2", default: "After 2 hours")
+        case .hours3: return L10n.tr("autoReload.hours3", default: "After 3 hours")
+        case .hours6: return L10n.tr("autoReload.hours6", default: "After 6 hours")
+        case .hours24: return L10n.tr("autoReload.hours24", default: "After 1 day")
+        }
+    }
+}
+
 struct HTTPHeader: Codable, Identifiable, Hashable {
     var id: UUID
     var name: String
@@ -69,6 +112,7 @@ struct PageItem: Codable, Identifiable, Hashable {
     var allowNewWindows: Bool
     var navigationPolicy: NavigationPolicy
     var keepNavigatedPage: Bool
+    var autoReloadOnOpen: AutoReloadInterval
     var customHeaders: [HTTPHeader]
 
     var width: Double
@@ -104,6 +148,7 @@ struct PageItem: Codable, Identifiable, Hashable {
         allowNewWindows: Bool = true,
         navigationPolicy: NavigationPolicy = .inPlace,
         keepNavigatedPage: Bool = false,
+        autoReloadOnOpen: AutoReloadInterval = .never,
         customHeaders: [HTTPHeader] = [],
         width: Double = 360,
         height: Double = 480,
@@ -134,6 +179,7 @@ struct PageItem: Codable, Identifiable, Hashable {
         self.allowNewWindows = allowNewWindows
         self.navigationPolicy = navigationPolicy
         self.keepNavigatedPage = keepNavigatedPage
+        self.autoReloadOnOpen = autoReloadOnOpen
         self.customHeaders = customHeaders
         self.width = width
         self.height = height
@@ -169,6 +215,7 @@ struct PageItem: Codable, Identifiable, Hashable {
         allowNewWindows = try container.decodeIfPresent(Bool.self, forKey: .allowNewWindows) ?? true
         navigationPolicy = try container.decodeIfPresent(NavigationPolicy.self, forKey: .navigationPolicy) ?? .inPlace
         keepNavigatedPage = try container.decodeIfPresent(Bool.self, forKey: .keepNavigatedPage) ?? false
+        autoReloadOnOpen = try container.decodeIfPresent(AutoReloadInterval.self, forKey: .autoReloadOnOpen) ?? .never
         customHeaders = try container.decodeIfPresent([HTTPHeader].self, forKey: .customHeaders) ?? []
 
         width = try container.decodeIfPresent(Double.self, forKey: .width) ?? 360
@@ -198,6 +245,7 @@ struct PageItem: Codable, Identifiable, Hashable {
             allowNewWindows: defaults.allowNewWindows,
             navigationPolicy: defaults.navigationPolicy,
             keepNavigatedPage: defaults.keepNavigatedPage,
+            autoReloadOnOpen: defaults.autoReloadOnOpen,
             width: defaults.width,
             height: defaults.height,
             resizable: defaults.resizable,
@@ -221,6 +269,7 @@ struct PageItem: Codable, Identifiable, Hashable {
                 allowNewWindows: allowNewWindows,
                 navigationPolicy: navigationPolicy,
                 keepNavigatedPage: keepNavigatedPage,
+                autoReloadOnOpen: autoReloadOnOpen,
                 width: width,
                 height: height,
                 resizable: resizable,
@@ -241,6 +290,7 @@ struct PageItem: Codable, Identifiable, Hashable {
             allowNewWindows = newValue.allowNewWindows
             navigationPolicy = newValue.navigationPolicy
             keepNavigatedPage = newValue.keepNavigatedPage
+            autoReloadOnOpen = newValue.autoReloadOnOpen
             width = newValue.width
             height = newValue.height
             resizable = newValue.resizable

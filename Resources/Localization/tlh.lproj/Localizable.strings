@@ -40,6 +40,16 @@
 "navigationPolicy.block" = "vIHQo'";
 "navigationPolicy.openExternal" = "Hur navwI'Daq poSmoH";
 "navigationPolicy.inPlace" = "naDev vIH";
+"autoReload.never" = "Qotlh";
+"autoReload.always" = "reH";
+"autoReload.minutes5" = "5 tup qaSpu'DI'";
+"autoReload.minutes10" = "10 tup qaSpu'DI'";
+"autoReload.minutes30" = "30 tup qaSpu'DI'";
+"autoReload.hours1" = "1 rep qaSpu'DI'";
+"autoReload.hours2" = "2 rep qaSpu'DI'";
+"autoReload.hours3" = "3 rep qaSpu'DI'";
+"autoReload.hours6" = "6 rep qaSpu'DI'";
+"autoReload.hours24" = "1 jaj qaSpu'DI'";
 
 /* Manager Sidebar & Empty State */
 "manager.untitled" = "pong Hutlh";
@@ -90,6 +100,7 @@
 "editor.allowNewWindows" = "Qorwagh chu' rarwI' Hur navwI'Daq poSmoH";
 "editor.navigationPolicy" = "ghItlh vIH";
 "editor.keepNavigatedPage" = "ghItlh vIHta'bogh pol";
+"editor.autoReloadOnOpen" = "poSmoHDI' leghchu'qa'";
 
 "editor.section.headers" = "HTTP Headers";
 "editor.headers.namePrompt" = "Header pong";

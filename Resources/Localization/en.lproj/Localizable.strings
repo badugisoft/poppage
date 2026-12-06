@@ -40,6 +40,16 @@
 "navigationPolicy.block" = "Do Not Navigate";
 "navigationPolicy.openExternal" = "Open in External Browser";
 "navigationPolicy.inPlace" = "Navigate in Popover";
+"autoReload.never" = "Off";
+"autoReload.always" = "Always";
+"autoReload.minutes5" = "After 5 minutes";
+"autoReload.minutes10" = "After 10 minutes";
+"autoReload.minutes30" = "After 30 minutes";
+"autoReload.hours1" = "After 1 hour";
+"autoReload.hours2" = "After 2 hours";
+"autoReload.hours3" = "After 3 hours";
+"autoReload.hours6" = "After 6 hours";
+"autoReload.hours24" = "After 1 day";
 
 /* Manager Sidebar & Empty State */
 "manager.untitled" = "Untitled";
@@ -90,6 +100,7 @@
 "editor.allowNewWindows" = "Open new window links in external browser";
 "editor.navigationPolicy" = "Page Navigation";
 "editor.keepNavigatedPage" = "Keep navigated page";
+"editor.autoReloadOnOpen" = "Auto-Reload on Open";
 
 "editor.section.headers" = "HTTP Headers";
 "editor.headers.namePrompt" = "Header Name";

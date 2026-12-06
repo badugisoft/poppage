@@ -16,6 +16,7 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
 
     private var lastLoadedURLString: String?
     private var lastFaviconURLString: String?
+    private var lastLoadedAt: Date?
     private var lastCloseDate: Date?
     private var cachedFavicon: NSImage?
     private var isTrackingMenu = false
@@ -56,6 +57,13 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
         self.contentVC = PopoverContentViewController(webView: webView, page: page)
 
         super.init()
+
+        self.coordinator.onNavigationActivity = { [weak self] in
+            self?.lastLoadedAt = Date()
+        }
+        self.coordinator.onWebContentProcessTerminated = { [weak self] in
+            self?.lastLoadedAt = nil
+        }
 
         self.popover.contentViewController = contentVC
         self.popover.delegate = self
@@ -154,9 +162,11 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
     private func loadCurrentURL() {
         if let url = page.normalizedURL {
             lastLoadedURLString = url.absoluteString
+            lastLoadedAt = Date()
             webView.load(page.makeURLRequest(for: url))
         } else {
             lastLoadedURLString = nil
+            lastLoadedAt = nil
             let message = L10n.tr("webview.invalidURL", default: "Please set a valid URL.")
             webView.loadHTMLString(
                 "<html><body style='font-family:-apple-system;display:flex;align-items:center;justify-content:center;height:100vh;color:#888;'>\(message)</body></html>",
@@ -227,7 +237,10 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
     func openPopover() {
         guard let button = statusItem.button else { return }
         onWillOpen?(page.id)
-        resetToOriginalURLIfNeeded()
+        let didResetURL = resetToOriginalURLIfNeeded()
+        if !didResetURL {
+            autoReloadIfNeeded()
+        }
         popover.contentSize = contentSize(for: page)
         contentVC.setZoom(page.effectiveZoom)
         NSApp.activate(ignoringOtherApps: true)
@@ -235,10 +248,31 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
         popover.contentViewController?.view.window?.makeFirstResponder(webView)
     }
 
-    private func resetToOriginalURLIfNeeded() {
-        guard !page.keepNavigatedPage, let targetURL = page.normalizedURL else { return }
+    private func resetToOriginalURLIfNeeded() -> Bool {
+        guard !page.keepNavigatedPage, let targetURL = page.normalizedURL else { return false }
         if !urlsMatch(webView.url, targetURL) {
             loadCurrentURL()
+            return true
+        }
+        return false
+    }
+
+    private func autoReloadIfNeeded() {
+        guard page.normalizedURL != nil, !webView.isLoading else { return }
+        switch page.autoReloadOnOpen {
+        case .never:
+            return
+        case .always:
+            reload()
+        default:
+            guard let threshold = page.autoReloadOnOpen.timeInterval else { return }
+            if let lastLoadedAt {
+                if Date().timeIntervalSince(lastLoadedAt) >= threshold {
+                    reload()
+                }
+            } else {
+                reload()
+            }
         }
     }
 
@@ -323,6 +357,7 @@ final class PageStatusItem: NSObject, NSPopoverDelegate {
     }
 
     func reload() {
+        lastLoadedAt = Date()
         if let url = webView.url ?? page.normalizedURL,
            let scheme = url.scheme?.lowercased(),
            scheme == "http" || scheme == "https" {

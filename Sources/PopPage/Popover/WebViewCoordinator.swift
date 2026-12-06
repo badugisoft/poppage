@@ -7,6 +7,9 @@ final class WebViewCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
     var page: PageItem
     private var pendingHeaderInjectionURL: String?
 
+    var onNavigationActivity: (() -> Void)?
+    var onWebContentProcessTerminated: (() -> Void)?
+
     init(page: PageItem) {
         self.page = page
         super.init()
@@ -98,6 +101,18 @@ final class WebViewCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
             NSWorkspace.shared.open(url)
         }
         return nil
+    }
+
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        onNavigationActivity?()
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        onNavigationActivity?()
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        onWebContentProcessTerminated?()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {

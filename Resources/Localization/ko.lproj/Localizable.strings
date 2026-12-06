@@ -40,6 +40,16 @@
 "navigationPolicy.block" = "이동 안 함";
 "navigationPolicy.openExternal" = "외부 브라우저로 열기";
 "navigationPolicy.inPlace" = "현재 팝오버에서 이동";
+"autoReload.never" = "사용 안 함";
+"autoReload.always" = "항상";
+"autoReload.minutes5" = "5분 후";
+"autoReload.minutes10" = "10분 후";
+"autoReload.minutes30" = "30분 후";
+"autoReload.hours1" = "1시간 후";
+"autoReload.hours2" = "2시간 후";
+"autoReload.hours3" = "3시간 후";
+"autoReload.hours6" = "6시간 후";
+"autoReload.hours24" = "1일 후";
 
 /* Manager Sidebar & Empty State */
 "manager.untitled" = "이름 없음";
@@ -90,6 +100,7 @@
 "editor.allowNewWindows" = "새 창 링크를 외부 브라우저로 열기";
 "editor.navigationPolicy" = "페이지 이동";
 "editor.keepNavigatedPage" = "이동한 페이지 유지";
+"editor.autoReloadOnOpen" = "열 때 자동 새로고침";
 
 "editor.section.headers" = "HTTP 헤더";
 "editor.headers.namePrompt" = "헤더 이름";

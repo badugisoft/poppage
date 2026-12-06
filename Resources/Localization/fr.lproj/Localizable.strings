@@ -40,6 +40,16 @@
 "navigationPolicy.block" = "Ne pas naviguer";
 "navigationPolicy.openExternal" = "Ouvrir dans un navigateur externe";
 "navigationPolicy.inPlace" = "Naviguer dans le popover";
+"autoReload.never" = "Désactivé";
+"autoReload.always" = "Toujours";
+"autoReload.minutes5" = "Après 5 minutes";
+"autoReload.minutes10" = "Après 10 minutes";
+"autoReload.minutes30" = "Après 30 minutes";
+"autoReload.hours1" = "Après 1 heure";
+"autoReload.hours2" = "Après 2 heures";
+"autoReload.hours3" = "Après 3 heures";
+"autoReload.hours6" = "Après 6 heures";
+"autoReload.hours24" = "Après 1 jour";
 
 /* Manager Sidebar & Empty State */
 "manager.untitled" = "Sans titre";
@@ -90,6 +100,7 @@
 "editor.allowNewWindows" = "Ouvrir les liens nouvelle fenêtre dans le navigateur externe";
 "editor.navigationPolicy" = "Navigation de page";
 "editor.keepNavigatedPage" = "Conserver la page visitée";
+"editor.autoReloadOnOpen" = "Recharger automatiquement à l’ouverture";
 
 "editor.section.headers" = "En-têtes HTTP";
 "editor.headers.namePrompt" = "Nom de l'en-tête";

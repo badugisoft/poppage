@@ -25,7 +25,7 @@
 
 ## Key Implementation Notes
 
-- **Persistent WebView State**: `PageStatusItem` owns the `WKWebView` so login and scroll state persist across popover closes; pages reload only when `normalizedURL` changes, or on popover open when `keepNavigatedPage` is `false` and the current `webView.url` differs from `normalizedURL`.
+- **Persistent WebView State**: `PageStatusItem` owns the `WKWebView` so login and scroll state persist across popover closes; pages reload when `normalizedURL` changes, on popover open when `keepNavigatedPage` is `false` and the current `webView.url` differs from `normalizedURL`, or when `autoReloadOnOpen` triggers (either always or after the configured elapsed time since the last navigation activity recorded by `WebViewCoordinator`, skipping if `webView.isLoading` and resetting the timestamp on `webViewWebContentProcessDidTerminate`).
 - **Navigation Policy Scope**: `navigationPolicy` applies only to user-triggered main-frame navigations (`.linkActivated`, `.formSubmitted`); initial loads, redirects, back/forward, and reloads are always allowed.
 - **Custom HTTP Headers**: Applied via `makeURLRequest(for:)`, main-frame GET interception in `WebViewCoordinator` (with single-shot `pendingHeaderInjectionURL` guard), `webView.customUserAgent` override, and same-host requests in `FaviconFetcher`.
 - **Preventing `.transient` Popover Reopen**: `popoverDidClose` records the close timestamp and ignores reopens within `0.3s`.

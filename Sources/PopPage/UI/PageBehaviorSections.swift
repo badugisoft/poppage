@@ -152,6 +152,12 @@ struct PageNavigationSection: View {
             }
 
             Toggle(L10n.tr("editor.keepNavigatedPage", default: "Keep navigated page"), isOn: $settings.keepNavigatedPage)
+
+            Picker(L10n.tr("editor.autoReloadOnOpen", default: "Auto-Reload on Open"), selection: $settings.autoReloadOnOpen) {
+                ForEach(AutoReloadInterval.allCases, id: \.self) { interval in
+                    Text(interval.displayName).tag(interval)
+                }
+            }
         }
     }
 }

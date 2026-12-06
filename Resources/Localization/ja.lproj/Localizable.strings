@@ -40,6 +40,16 @@
 "navigationPolicy.block" = "移動しない";
 "navigationPolicy.openExternal" = "外部ブラウザで開く";
 "navigationPolicy.inPlace" = "ポップオーバー内で移動";
+"autoReload.never" = "オフ";
+"autoReload.always" = "常に";
+"autoReload.minutes5" = "5分後";
+"autoReload.minutes10" = "10分後";
+"autoReload.minutes30" = "30分後";
+"autoReload.hours1" = "1時間後";
+"autoReload.hours2" = "2時間後";
+"autoReload.hours3" = "3時間後";
+"autoReload.hours6" = "6時間後";
+"autoReload.hours24" = "1日後";
 
 /* Manager Sidebar & Empty State */
 "manager.untitled" = "名称未設定";
@@ -90,6 +100,7 @@
 "editor.allowNewWindows" = "新しいウインドウのリンクを外部ブラウザで開く";
 "editor.navigationPolicy" = "ページ移動";
 "editor.keepNavigatedPage" = "移動したページを維持";
+"editor.autoReloadOnOpen" = "開くときに自動再読み込み";
 
 "editor.section.headers" = "HTTP ヘッダー";
 "editor.headers.namePrompt" = "ヘッダー名";
