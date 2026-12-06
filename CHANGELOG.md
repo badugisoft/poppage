@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-06
+
 ### Added
 - Per-page **Auto-Reload on Open** option (`autoReloadOnOpen`: Off, Always, or elapsed-time intervals from 5 minutes to 1 day), also configurable in Default Page Settings; skips duplicate reloads when WebKit or the page is already loading or freshly loaded
 
@@ -51,7 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8 localizations: English, Korean, Simplified Chinese, Japanese, Spanish, German, French, and Klingon
 - Signed & notarized macOS `.dmg` and `.zip` release packaging
 
-[Unreleased]: https://github.com/badugisoft/poppage/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/badugisoft/poppage/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/badugisoft/poppage/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/badugisoft/poppage/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/badugisoft/poppage/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/badugisoft/poppage/compare/v0.1.1...v0.2.0
